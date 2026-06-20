@@ -1,6 +1,10 @@
 package com.dsaprep.backend.service;
 
+import com.dsaprep.backend.entity.Problem;
+import com.dsaprep.backend.entity.Topic;
 import com.dsaprep.backend.entity.User;
+import com.dsaprep.backend.repository.ProblemRepository;
+import com.dsaprep.backend.repository.TopicRepository;
 import com.dsaprep.backend.repository.UserRepository;
 import com.dsaprep.backend.security.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
@@ -8,6 +12,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -17,6 +23,8 @@ import java.util.Optional;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final TopicRepository topicRepository;
+    private final ProblemRepository problemRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
 
@@ -36,6 +44,25 @@ public class UserService {
                 .build();
 
         User savedUser = userRepository.save(user);
+
+        // Seed default topics
+        Topic arrayTopic = topicRepository.save(Topic.builder().name("Array").user(savedUser).build());
+        topicRepository.save(Topic.builder().name("Sliding Window").user(savedUser).build());
+        topicRepository.save(Topic.builder().name("Backtracking").user(savedUser).build());
+
+        // Seed Two Sum problem
+        Map<String, String> descriptions = new HashMap<>();
+        descriptions.put("Array", "Use a HashMap to store the numbers you've seen so far to achieve O(n) time complexity.");
+        problemRepository.save(Problem.builder()
+                .number("1")
+                .name("Two Sum")
+                .link("https://leetcode.com/problems/two-sum/")
+                .solved(false)
+                .tags(new ArrayList<>(Arrays.asList("Array")))
+                .descriptions(descriptions)
+                .user(savedUser)
+                .build());
+
         String token = jwtTokenProvider.generateToken(savedUser.getId(), savedUser.getEmail());
 
         return buildAuthResponse(token, savedUser);
