@@ -1,0 +1,58 @@
+
+# Project-specific ignores for a Maven Spring Boot backend
+
+# Build output
+target/
+**/target/
+build/
+
+# Maven wrapper jar (optional - you can remove this line if you prefer to commit the jar)
+.mvn/wrapper/maven-wrapper.jar
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.iws
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# OS files
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated sources
+generated-sources/
+generated-test-sources/
+
+# Local environment files
+.env
+*.local
+
+# Misc
+HELP.md
+
