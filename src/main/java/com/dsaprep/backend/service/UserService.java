@@ -47,8 +47,8 @@ public class UserService {
 
         // Seed default topics
         Topic arrayTopic = topicRepository.save(Topic.builder().name("Array").user(savedUser).build());
-        topicRepository.save(Topic.builder().name("Sliding Window").user(savedUser).build());
-        topicRepository.save(Topic.builder().name("Backtracking").user(savedUser).build());
+        //topicRepository.save(Topic.builder().name("Sliding Window").user(savedUser).build());
+        //topicRepository.save(Topic.builder().name("Backtracking").user(savedUser).build());
 
         // Seed Two Sum problem
         Map<String, String> descriptions = new HashMap<>();
